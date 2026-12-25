@@ -309,7 +309,17 @@ extension CameraViewModel: AVCapturePhotoCaptureDelegate {
 }
 
 extension CameraViewModel: AVCaptureFileOutputRecordingDelegate {
+    // Xcode 26/27 SDK 新签名：from connections: [AVCaptureConnection]
+    func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connections: [AVCaptureConnection], error: Error?) {
+        finishRecording(at: outputFileURL, error: error)
+    }
+
+    // 兼容旧签名（老系统回调）
     func fileOutput(_ output: AVCaptureFileOutput, didFinishRecordingTo outputFileURL: URL, from connection: AVCaptureConnection, error: Error?) {
+        finishRecording(at: outputFileURL, error: error)
+    }
+
+    private func finishRecording(at outputFileURL: URL, error: Error?) {
         DispatchQueue.main.async {
             self.isRecording = false
             self.timer?.cancel()
