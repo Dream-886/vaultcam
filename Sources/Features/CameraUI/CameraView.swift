@@ -12,7 +12,7 @@ struct CameraView: View {
 
     private let modes: [CameraMode] = [
         .photoNormal, .videoNormal, .photoEncrypted, .videoEncrypted,
-        .burst, .slowMotion, .blackPhoto, .blackVideo, .disguise,
+        .burst, .slowMotion120, .blackPhoto, .blackVideo, .disguise,
     ]
 
     var body: some View {
