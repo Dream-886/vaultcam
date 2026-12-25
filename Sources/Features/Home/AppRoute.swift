@@ -8,7 +8,7 @@ final class AppRoute: ObservableObject {
 }
 
 /// 相册入口路由：从首页/相机页跳到指定筛选的相册。
-enum GalleryTab: Hashable { case encryptedPhotos, encryptedVideos, videos, trash, favorites }
+public enum GalleryTab: Hashable { case encryptedPhotos, encryptedVideos, videos, trash, favorites }
 
 enum GalleryRouter {
     static var target: GalleryTab?

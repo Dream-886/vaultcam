@@ -19,7 +19,7 @@ body{background:var(--page);color:var(--ink);
 ::selection{background:#c9d6ff}
 .wrap{max-width:2160px;margin:0 auto;padding:28px 36px 64px}
 header.top{position:sticky;top:0;z-index:99;background:rgba(238,240,246,.86);backdrop-filter:blur(14px);
-  border-bottom:1px solid #dfe2ec;padding:14px 0 12px;margin:-28px -36px 26px;padding-left:36px;padding-right:36px}
+  border-bottom:1px solid #dfe2ec;padding:14px 36px 12px;margin:0 0 26px}
 h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .top-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .badge{font-size:12px;font-weight:700;color:#5a46d6;background:#e6e1ff;border:1px solid #d3caff;
@@ -770,8 +770,8 @@ setInterval(function(){n=(n+1)%8;dots.forEach(function(d,i){d.classList.toggle('
 // pattern demo click
 (function(){var svg=document.getElementById('pat'),pl=svg.querySelector('polyline'),pts=[];
 svg.addEventListener('click',function(e){if(!e.target.classList.contains('pt'))return;
-e.target.classList.toggle('on');var r=svg.getBoundingClientRect();
-pts.push([(e.clientX-r.left)*300/r.width,(e.clientY-r.top)*300/r.height]);pl.setAttribute('points',pts.map(function(p){return p.join(',');}).join(' '));});
+e.target.classList.toggle('on');pts.push([e.target.cx.baseVal.value,e.target.cy.baseVal.value]);
+pl.setAttribute('points',pts.map(function(p){return p.join(',');}).join(' '));});
 document.getElementById('patReset').onclick=function(){pts=[];pl.setAttribute('points','');
 svg.querySelectorAll('.pt').forEach(function(c){c.classList.remove('on');});};})();
 // gallery tabs
