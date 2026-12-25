@@ -65,7 +65,7 @@ struct CalculatorView: View {
             return .black
         }
         private var bg: Color {
-            if label == "AC" { return .lightGray }
+            if label == "AC" { return Color(white: 0.75) }
             if ["÷", "×", "−", "+", "="].contains(label) { return .orange }
             if label == "0" { return Color(white: 0.2) }
             return Color(white: 0.35)
