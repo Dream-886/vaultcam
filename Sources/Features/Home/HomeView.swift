@@ -6,6 +6,10 @@ struct HomeView: View {
     @EnvironmentObject private var camera: CameraViewModel
     @State private var storageUsed: Int64 = 0
     @State private var storageTotal: Int64 = 0
+    @AppStorage("vc.showDocuments") private var showDocuments = true
+    @AppStorage("vc.showMedia") private var showMedia = true
+    @AppStorage("vc.showScenes") private var showScenes = true
+    @AppStorage("vc.whiteHomeText") private var whiteHomeText = true
 
     private var greeting: String {
         let hour = Calendar.current.component(.hour, from: Date())
@@ -29,9 +33,9 @@ struct HomeView: View {
                 ScrollView {
                     VStack(spacing: 20) {
                         header
-                        glassGroup(title: "文档管理", items: docItems)
-                        glassGroup(title: "媒体管理", items: mediaItems)
-                        glassGroup(title: "场景相机，安全拍摄", items: sceneItems, badge: "当前可体验")
+                        if showDocuments { glassGroup(title: "文档管理", items: docItems) }
+                        if showMedia { glassGroup(title: "媒体管理", items: mediaItems) }
+                        if showScenes { glassGroup(title: "场景相机，安全拍摄", items: sceneItems, badge: "当前可体验") }
                         cameraSpecBar
                     }
                     .padding(.horizontal, 16)
@@ -58,7 +62,7 @@ struct HomeView: View {
                         .frame(width: 140)
                     Text(greeting)
                         .font(.system(size: 26, weight: .bold))
-                        .foregroundStyle(.white)
+                        .foregroundStyle(whiteHomeText ? .white : .primary)
                 }
                 Spacer()
                 HStack(spacing: 14) {
@@ -87,7 +91,7 @@ struct HomeView: View {
         Button(action: action) {
             Image(systemName: name)
                 .font(.system(size: 17))
-                .foregroundStyle(.white)
+                .foregroundStyle(whiteHomeText ? .white : .primary)
                 .frame(width: 34, height: 34)
                 .background(.white.opacity(0.18), in: Circle())
         }
@@ -140,13 +144,13 @@ struct HomeView: View {
             HStack {
                 Text(title)
                     .font(.system(size: 16, weight: .semibold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(whiteHomeText ? .white : .primary)
                 if let badge {
                     Text(badge)
                         .font(.system(size: 11))
                         .padding(.horizontal, 8).padding(.vertical, 3)
                         .background(.white.opacity(0.25), in: Capsule())
-                        .foregroundStyle(.white)
+                        .foregroundStyle(whiteHomeText ? .white : .primary)
                 }
                 Spacer()
             }
@@ -161,7 +165,7 @@ struct HomeView: View {
                                 .background(.white.opacity(0.92), in: RoundedRectangle(cornerRadius: 14))
                             Text(item.title)
                                 .font(.system(size: 12))
-                                .foregroundStyle(.white)
+                                .foregroundStyle(whiteHomeText ? .white : .primary)
                                 .lineLimit(1)
                         }
                     }
