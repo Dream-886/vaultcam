@@ -41,8 +41,8 @@ struct MediaDetailView: View {
                 }
             }
         }
-        .onAppear(prepare)
-        .onDisappear(cleanup)
+        .onAppear(perform: prepare)
+        .onDisappear(perform: cleanup)
     }
 
     private func prepare() {

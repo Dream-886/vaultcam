@@ -225,6 +225,6 @@ struct HomeView: View {
     private func resourceValuesForURL() throws -> (Int64, Int64)? {
         let url = URL(fileURLWithPath: NSHomeDirectory())
         let values = try url.resourceValues(forKeys: [.volumeTotalCapacityKey, .volumeAvailableCapacityForImportantUsageKey])
-        return (values.volumeTotalCapacity ?? 0, values.volumeAvailableCapacityForImportantUsage ?? 0)
+        return (Int64(values.volumeTotalCapacity ?? 0), Int64(values.volumeAvailableCapacityForImportantUsage ?? 0))
     }
 }
